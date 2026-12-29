@@ -1,0 +1,93 @@
+/* Bootstrap overrides and custom styles */
+body {
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+}
+
+.card {
+    border-radius: 8px;
+}
+
+.table > :not(caption) > * > * {
+    vertical-align: middle;
+}
+
+.navbar {
+    min-height: 56px;
+}
+
+.btn-sm i, .btn i {
+    margin-right: 2px;
+}
+
+[data-bs-theme="dark"] .bg-light {
+    background-color: #1a1d21 !important;
+}
+
+[data-bs-theme="dark"] .card {
+    background-color: #2b3035;
+    border-color: #373b3e;
+}
+
+[data-bs-theme="dark"] .navbar {
+    background-color: #212529 !important;
+    border-color: #373b3e !important;
+}
+
+/* ----- App shell: desktop fixed sidebar, mobile off-canvas drawer ----- */
+
+@media (min-width: 768px) {
+    .app-content {
+        margin-left: 250px; /* clear the fixed desktop sidebar */
+    }
+}
+
+/* Mobile drawer */
+.app-sidebar.mobile-open {
+    transform: translateX(0) !important;
+}
+
+.sidebar-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.5);
+    z-index: 1035;
+}
+
+/* Prevent the flex content column from being widened by wide children (tables) */
+.app-content {
+    min-width: 0;
+}
+
+/* Keep tables usable on small screens */
+.table-responsive {
+    -webkit-overflow-scrolling: touch;
+}
+
+/* Badge / cell text shouldn't wrap awkwardly on phones */
+.table td, .table th {
+    white-space: normal;
+}
+
+/*
+ * Small screens: let any table scroll horizontally on its own instead of
+ * stretching the whole page. This avoids wrapping every <table> in a
+ * .table-responsive div.
+ */
+@media (max-width: 767.98px) {
+    main table.table {
+        display: block;
+        width: 100%;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+    }
+}
+
+@media (max-width: 575.98px) {
+    .table th, .table td {
+        font-size: 0.875rem;
+    }
+
+    h4 {
+        font-size: 1.1rem;
+    }
+}
